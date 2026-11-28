@@ -93,7 +93,15 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
       <div className="chapter__stage">
         {STEPS.map((s, i) => (
           <div key={s.role} className={`chapter__layer ${i <= step ? "is-on" : ""} ${i === step ? "is-top" : ""}`}>
-            <Media item={media[i]} sketch={p.sketch} tint={tint} sizes="(max-width: 900px) 100vw, 58vw" />
+            {media[i].src && media[i].kind === "image" ? (
+              <>
+                {/* Whole photo, uncropped, over a blurred wash of itself. */}
+                <Media item={media[i]} sketch={p.sketch} className="chapter__wash" sizes="400px" />
+                <Media item={media[i]} sketch={p.sketch} className="chapter__fit" sizes="(max-width: 900px) 100vw, 40vw" />
+              </>
+            ) : (
+              <Media item={media[i]} sketch={p.sketch} tint={tint} sizes="(max-width: 900px) 100vw, 58vw" />
+            )}
           </div>
         ))}
         <span className="chapter__roman" aria-hidden="true">{ROMAN[index]}</span>
