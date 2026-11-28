@@ -178,3 +178,11 @@ fieldset { border: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Cut-out product images: shown whole on a soft studio backdrop, never cropped. */
+.media--flat {
+  object-fit: contain !important;
+  object-position: 50% 50% !important;
+  background: radial-gradient(70% 60% at 50% 45%, #fbf8f3 0%, #ece3d6 100%);
+  padding: 6%;
+}

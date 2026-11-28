@@ -169,8 +169,9 @@ function Workday() {
 /* 6 — The model, then a circle opens onto the close-up detail. */
 function Loupe() {
   const ref = useScrollProgress<HTMLElement>("pin");
-  // Feature the first piece that has real detail photography.
-  const p = products.find((x) => x.media.some((m) => m.role === "detail" && m.src)) ?? products[0];
+  // Feature the first piece with real model photography and a detail shot.
+  const real = (x: (typeof products)[number], role: string) => x.media.some((m) => m.role === role && m.src && !m.flat);
+  const p = products.find((x) => real(x, "model") && real(x, "detail")) ?? products[0];
   return (
     <section ref={ref} className="loupe" aria-label="Look closer">
       <div className="loupe__sticky">

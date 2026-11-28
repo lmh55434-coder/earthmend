@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { Media } from "../components/Media";
 import { Sketch } from "../components/Sketch";
 import { Marquee, Rise } from "../components/Words";
-import { categories, formatPrice, getCategory, productsIn, sequence, productUrl, type MediaRole, type Product } from "../data/products";
+import { categories, formatPrice, getCategory, pick, productsIn, sequence, productUrl, type MediaRole, type Product } from "../data/products";
 import { usePageMeta } from "../lib/meta";
 import { useScrollProgress } from "../lib/scroll";
 
@@ -23,7 +23,11 @@ export default function Collection() {
       <header ref={ref} className="chero">
         <div className="chero__ghosts" aria-hidden="true">
           {items.map((p, i) => (
-            <Sketch key={p.slug} kind={p.sketch} className={`chero__ghost chero__ghost--${i}`} />
+            pick(p, "mockup").flat ? (
+              <img key={p.slug} src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}${pick(p, "mockup").src}`} alt="" className={`chero__ghost chero__ghost--img chero__ghost--${i}`} />
+            ) : (
+              <Sketch key={p.slug} kind={p.sketch} className={`chero__ghost chero__ghost--${i}`} />
+            )
           ))}
         </div>
         <p className="eyebrow eyebrow--gold">
@@ -93,7 +97,9 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
       <div className="chapter__stage">
         {STEPS.map((s, i) => (
           <div key={s.role} className={`chapter__layer ${i <= step ? "is-on" : ""} ${i === step ? "is-top" : ""}`}>
-            {media[i].src && media[i].kind === "image" ? (
+            {media[i].flat ? (
+              <Media item={media[i]} sketch={p.sketch} className="chapter__flat" eager sizes="(max-width: 900px) 100vw, 58vw" />
+            ) : media[i].src && media[i].kind === "image" ? (
               <>
                 {/* Whole photo, uncropped, over a blurred wash of itself. */}
                 <Media item={media[i]} sketch={p.sketch} className="chapter__wash" sizes="400px" />

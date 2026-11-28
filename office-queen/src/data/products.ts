@@ -32,6 +32,8 @@ export interface MediaItem {
   focus?: string;
   /** Only show this item when the shopper has picked this colour. */
   colour?: string;
+  /** A cut-out product image on a transparent background: shown whole, never cropped. */
+  flat?: boolean;
 }
 
 export interface Colour {
@@ -39,7 +41,7 @@ export interface Colour {
   hex: string;
 }
 
-export type Sketch = "blouse" | "shell" | "pencil";
+export type Sketch = "blouse" | "shell" | "pencil" | "trousers" | "dress";
 
 export interface Product {
   slug: string;
@@ -69,11 +71,13 @@ export interface Product {
   media: MediaItem[];
 }
 
-export type CategorySlug = "tops" | "skirts";
+export type CategorySlug = "tops" | "skirts" | "pants" | "suits-dresses";
 
 export interface Category {
   slug: CategorySlug;
   title: string;
+  /** What one piece is called, e.g. "Top". */
+  singular: string;
   /** Headline for the collection page. */
   headline: string;
   intro: string;
@@ -85,6 +89,7 @@ export const categories: Category[] = [
   {
     slug: "tops",
     title: "Tops",
+    singular: "Top",
     headline: "Necklines that negotiate.",
     intro:
       "Cut close, finished like couture and made to be noticed across a boardroom table. Two silhouettes, one intention: you, unmistakable.",
@@ -92,95 +97,111 @@ export const categories: Category[] = [
   {
     slug: "skirts",
     title: "Skirts",
+    singular: "Skirt",
     headline: "Every step, a statement.",
     intro:
       "A waist that holds its line and a hem that moves when you do. Tailoring that knows exactly where it is going.",
   },
+  {
+    slug: "pants",
+    title: "Pants",
+    singular: "Trousers",
+    headline: "Tailored for the long stride.",
+    intro:
+      "High-waisted, sharply pleated and cut wide, so every step from the lift to the boardroom looks deliberate.",
+  },
+  {
+    slug: "suits-dresses",
+    title: "Suits & Dresses",
+    singular: "Suit & dress",
+    headline: "One piece. Total authority.",
+    intro:
+      "Peplum tailoring that does the thinking for you. Put it on, walk in, and own the room before you say a word.",
+  },
 ];
+
+
+/** Builds the cut-out media for one colour of a product: front, back, front-and-back, detail. */
+function flats(dir: string, key: string, colour: string, name: string, opts: { detail?: boolean } = {}): MediaItem[] {
+  const m = (file: string, role: MediaRole, alt: string, caption: string): MediaItem => ({
+    kind: "image", role, src: `/media/${dir}/${key}-${file}.webp`, colour, flat: true, alt, caption,
+  });
+  return [
+    m("front", "mockup", `${name} in ${colour}, front view`, "Front"),
+    m("pair", "design", `${name} in ${colour}, front and back views`, "The design"),
+    m("back", "mockup", `${name} in ${colour}, back view`, "Back"),
+    ...(opts.detail === false ? [] : [m("detail", "detail", `${name} in ${colour}, close-up detail`, "The detail")]),
+  ];
+}
 
 /* NOTE: names, prices, fabrics and copy below are placeholders written to
    the brand voice. Replace them with the real product information. */
 export const products: Product[] = [
   {
-    slug: "the-sovereign-blouse",
+    slug: "the-peplum-blazer-top",
     category: "tops",
-    name: "The Sovereign Blouse",
-    epithet: "Soft power, tied at the throat.",
-    price: 189,
+    name: "The Peplum Blazer Top",
+    epithet: "A blazer's authority. A blouse's charm.",
+    price: 169, // TODO: confirm price
     colours: [
-      { name: "Bordeaux", hex: "#6E1024" },
-      { name: "Ivory", hex: "#EFE6D8" },
-      { name: "Noir", hex: "#1B1416" },
+      { name: "Red", hex: "#b3121f" },
+      { name: "White", hex: "#f2eee8" },
     ],
-    sizes: ["XS", "S", "M", "L", "XL"],
+    sizes: ["XS", "S", "M", "L", "XL"], // TODO: confirm sizes
     story:
-      "A fluid satin blouse with a sculpted bow that falls exactly where attention should. Tuck it in for the 9am. Untie it for the 7pm.",
+      "A notched-lapel wrap front, softly puffed sleeves and a flared peplum waist. Tailored enough for the boardroom, feminine enough to be remembered.",
     description:
-      "The Sovereign drapes like silk and behaves like tailoring. A softly gathered shoulder, a long bow you can wear knotted or loose, and cuffs that close with covered buttons — the kind of detail people notice without knowing why.",
+      "The Peplum Blazer Top takes the structure of a jacket and gives it a waist. A crossover front with notched lapels, short puff sleeves finished with buttoned cuffs, and a flared peplum with an inverted pleat at the back.",
     details: [
-      "Self-tie bow neckline, wear knotted or open",
-      "Covered-button cuffs and concealed placket",
-      "Softly gathered shoulder yoke",
-      "French seams throughout",
+      "Notched lapels with crossover wrap front",
+      "Short puff sleeves with buttoned cuffs",
+      "Fitted, shaped waist",
+      "Flared peplum with back inverted pleat",
     ],
-    fabric: "Heavy satin-back crepe. 95% polyester, 5% elastane.",
-    fit: "Relaxed through the body, designed to tuck. Model is 175cm and wears a size S.",
-    care: "Cool hand wash or delicate cycle. Hang to dry. Cool iron on reverse.",
-    pairsWith: ["the-draped-pencil-skirt"],
+    fabric: "Fabric details to come.", // TODO
+    fit: "Fitted through the waist, flaring at the hip.",
+    care: "Follow the care label.",
+    styling: "Wear with the Draped Pencil Skirt for a sharp, feminine line, or with Wide-Leg Trousers for modern power dressing.",
+    pairsWith: ["the-draped-pencil-skirt", "the-wide-leg-trousers"],
     sketch: "blouse",
-    callouts: [
-      { x: 50, y: 22, label: "Self-tie bow" },
-      { x: 22, y: 78, label: "Covered-button cuff" },
-      { x: 62, y: 55, label: "Concealed placket" },
-    ],
+    callouts: [],
     media: [
-      { kind: "video", role: "film", alt: "Model walking through an office in The Sovereign Blouse", caption: "In motion" },
-      { kind: "image", role: "model", alt: "Model in The Sovereign Blouse, three-quarter view", caption: "On the body" },
-      { kind: "image", role: "design", alt: "Original design drawing of The Sovereign Blouse", caption: "The design" },
-      { kind: "image", role: "mockup", alt: "The Sovereign Blouse flat-lay mockup", caption: "The piece" },
-      { kind: "image", role: "detail", alt: "Close-up of the bow and satin finish", caption: "The detail" },
-      { kind: "image", role: "model", alt: "Model in The Sovereign Blouse, seated at a desk", caption: "At the desk" },
+      ...flats("tops/the-peplum-blazer-top", "red", "Red", "The Peplum Blazer Top"),
+      ...flats("tops/the-peplum-blazer-top", "white", "White", "The Peplum Blazer Top"),
     ],
   },
   {
-    slug: "the-regent-top",
+    slug: "the-tailored-peplum-top",
     category: "tops",
-    name: "The Regent Top",
-    epithet: "Square shoulders. Straight answers.",
-    price: 159,
+    name: "The Tailored Peplum Top",
+    epithet: "Sleeveless, sculpted, and entirely in charge.",
+    price: 149, // TODO: confirm price
     colours: [
-      { name: "Noir", hex: "#1B1416" },
-      { name: "Bordeaux", hex: "#6E1024" },
-      { name: "Champagne", hex: "#D8C3A0" },
+      { name: "Dusty Pink", hex: "#d6a0a6" },
+      { name: "Dusty Sea Green", hex: "#9cc2bd" },
     ],
-    sizes: ["XS", "S", "M", "L", "XL"],
+    sizes: ["XS", "S", "M", "L", "XL"], // TODO: confirm sizes
     story:
-      "A sculpted, sleeveless top with a square neckline and princess seams that trace you rather than hide you. Under a blazer it whispers. Without one, it speaks.",
+      "A shawl-collar V-neck, contour seams that trace the waist and a peplum that opens with an inverted pleat. Soft colour, sharp tailoring.",
     description:
-      "The Regent is built like a jacket and worn like a second skin. Structured straps, a clean square neckline and contour seams that shape the waist — finished with a concealed back zip so the line stays unbroken from every angle.",
+      "The Tailored Peplum Top is cut close and finished clean. A shawl collar frames a deep V-neck, princess seams shape the body, and an inverted front pleat opens into a peplum. It closes with a back zip so the front line stays unbroken.",
     details: [
-      "Square neckline with structured straps",
-      "Contour princess seams front and back",
-      "Concealed back zip",
-      "Fully lined",
+      "Shawl collar with V-neckline",
+      "Sleeveless, tailored fit",
+      "Contour princess seams",
+      "Inverted front pleat peplum",
+      "Back zip closure",
     ],
-    fabric: "Double-weave stretch crepe. 68% polyester, 28% viscose, 4% elastane.",
-    fit: "Close-fitting. If between sizes, take the larger. Model is 176cm and wears a size S.",
-    care: "Dry clean recommended, or cool delicate wash inside out.",
-    pairsWith: ["the-draped-pencil-skirt"],
+    fabric: "Fabric details to come.", // TODO
+    fit: "Close-fitting through the bust and waist.",
+    care: "Follow the care label.",
+    styling: "Layer under a blazer for meetings, or wear alone with Wide-Leg Trousers and heels.",
+    pairsWith: ["the-wide-leg-trousers", "the-draped-pencil-skirt"],
     sketch: "shell",
-    callouts: [
-      { x: 50, y: 20, label: "Square neckline" },
-      { x: 36, y: 55, label: "Contour seam" },
-      { x: 70, y: 32, label: "Structured strap" },
-    ],
+    callouts: [],
     media: [
-      { kind: "video", role: "film", alt: "Model in The Regent Top turning toward camera", caption: "In motion" },
-      { kind: "image", role: "model", alt: "Model in The Regent Top with a blazer over her shoulders", caption: "On the body" },
-      { kind: "image", role: "design", alt: "Original design drawing of The Regent Top", caption: "The design" },
-      { kind: "image", role: "mockup", alt: "The Regent Top mockup", caption: "The piece" },
-      { kind: "image", role: "detail", alt: "Close-up of the square neckline", caption: "The detail" },
-      { kind: "image", role: "model", alt: "Model in The Regent Top, side profile", caption: "Profile" },
+      ...flats("tops/the-tailored-peplum-top", "pink", "Dusty Pink", "The Tailored Peplum Top"),
+      ...flats("tops/the-tailored-peplum-top", "green", "Dusty Sea Green", "The Tailored Peplum Top"),
     ],
   },
   {
@@ -210,7 +231,7 @@ export const products: Product[] = [
     fit: "Fitted pencil silhouette with a high waist, falling to midi length.",
     care: "Follow the care label.",
     styling: "Pair with a fitted blouse, an elegant shirt or a tailored top and heels for a sophisticated office look.",
-    pairsWith: ["the-sovereign-blouse", "the-regent-top"],
+    pairsWith: ["the-peplum-blazer-top", "the-tailored-peplum-top"],
     sketch: "pencil",
     callouts: [
       { x: 50, y: 7, label: "High waist" },
@@ -234,7 +255,99 @@ export const products: Product[] = [
       { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-leaning.jpg", optimized: true, colour: "Beige", alt: "Model leaning on her desk in the beige Draped Pencil Skirt", caption: "Leaning in" },
       { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-back.jpg", optimized: true, colour: "Beige", alt: "Back view of the beige Draped Pencil Skirt showing the back zip", caption: "The back zip" },
       { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-profile.jpg", optimized: true, colour: "Beige", alt: "Side profile of the beige Draped Pencil Skirt", caption: "Profile" },
+      ...flats("skirts/the-draped-pencil-skirt", "navy-flat", "Navy Blue", "The Draped Pencil Skirt", { detail: false }),
+      ...flats("skirts/the-draped-pencil-skirt", "beige-flat", "Beige", "The Draped Pencil Skirt", { detail: false }),
     ],
+  },
+  {
+    slug: "the-wide-leg-trousers",
+    category: "pants",
+    name: "The Wide-Leg Trousers",
+    epithet: "High waist. Long line. No apologies.",
+    price: 189, // TODO: confirm price
+    colours: [
+      { name: "Black", hex: "#17161a" },
+      { name: "Charcoal Grey", hex: "#3d3e44" },
+      { name: "Navy Blue", hex: "#1f2747" },
+    ],
+    sizes: ["6", "8", "10", "12", "14", "16"], // TODO: confirm sizes
+    story:
+      "High-waisted, front-pleated and cut wide with a pressed crease. They lengthen the leg, hold the waist and move beautifully.",
+    description:
+      "The Wide-Leg Trousers are the foundation of a powerful wardrobe. A high waistband with belt loops, a button and zip fly, soft front pleats and a wide leg with a sharp pressed crease. Slanted side pockets at the front and welt pockets at the back.",
+    details: [
+      "High-rise waistband with belt loops",
+      "Button and zip fly",
+      "Soft front pleats",
+      "Wide leg with pressed crease",
+      "Side pockets and back welt pockets",
+    ],
+    fabric: "Fabric details to come.", // TODO
+    fit: "High-waisted with a relaxed wide leg.",
+    care: "Follow the care label.",
+    styling: "Tuck in the Tailored Peplum Top or the Peplum Blazer Top and add a pointed heel.",
+    pairsWith: ["the-peplum-blazer-top", "the-tailored-peplum-top"],
+    sketch: "trousers",
+    callouts: [],
+    media: [
+      ...flats("pants/the-wide-leg-trousers", "black", "Black", "The Wide-Leg Trousers"),
+      ...flats("pants/the-wide-leg-trousers", "charcoal", "Charcoal Grey", "The Wide-Leg Trousers"),
+      ...flats("pants/the-wide-leg-trousers", "navy", "Navy Blue", "The Wide-Leg Trousers"),
+    ],
+  },
+  {
+    slug: "the-peplum-suit",
+    category: "suits-dresses",
+    name: "The Peplum Suit",
+    epithet: "Head-to-toe command, in burgundy.",
+    price: 289, // TODO: confirm price
+    colours: [{ name: "Burgundy", hex: "#6e1024" }],
+    sizes: ["XS", "S", "M", "L", "XL"], // TODO: confirm sizes
+    story:
+      "A V-neck peplum top with cap sleeves over a matching pencil skirt. Our signature colour, cut as one unbroken statement.",
+    description:
+      "The Peplum Suit pairs a cap-sleeve V-neck top, shaped through the waist and finished with a flared peplum, with a matching knee-length pencil skirt. Both close with a back zip for a clean line.",
+    details: [
+      "V-neckline with cap sleeves",
+      "Fitted waist with flared peplum",
+      "Matching pencil skirt",
+      "Back zip closures",
+    ],
+    fabric: "Fabric details to come.", // TODO
+    fit: "Fitted through the bust, waist and hip.",
+    care: "Follow the care label.",
+    styling: "Finish with nude or burgundy heels and gold jewellery.",
+    pairsWith: ["the-peplum-sheath-dress"],
+    sketch: "dress",
+    callouts: [],
+    media: [...flats("suits-dresses/the-peplum-suit", "burgundy", "Burgundy", "The Peplum Suit")],
+  },
+  {
+    slug: "the-peplum-sheath-dress",
+    category: "suits-dresses",
+    name: "The Peplum Sheath Dress",
+    epithet: "Quiet luxury, with a waist.",
+    price: 249, // TODO: confirm price
+    colours: [{ name: "Cream", hex: "#eee5d3" }],
+    sizes: ["XS", "S", "M", "L", "XL"], // TODO: confirm sizes
+    story:
+      "A cream sheath with a V-neck, cap sleeves and a peplum that defines the waist. The dress you wear when the day matters.",
+    description:
+      "The Peplum Sheath Dress is a V-neck, cap-sleeve sheath with a peplum overlay at the waist and a fitted skirt to the knee. A back zip keeps the silhouette smooth.",
+    details: [
+      "V-neckline with cap sleeves",
+      "Peplum waist detail",
+      "Fitted sheath silhouette",
+      "Back zip closure",
+    ],
+    fabric: "Fabric details to come.", // TODO
+    fit: "Fitted through the bust, waist and hip.",
+    care: "Follow the care label.",
+    styling: "Wear with champagne heels and a structured handbag.",
+    pairsWith: ["the-peplum-suit"],
+    sketch: "dress",
+    callouts: [],
+    media: [...flats("suits-dresses/the-peplum-sheath-dress", "cream", "Cream", "The Peplum Sheath Dress")],
   },
 ];
 

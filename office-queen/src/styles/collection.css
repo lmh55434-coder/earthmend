@@ -84,3 +84,5 @@
 @media (max-width: 900px) {
   .chapter__layer .chapter__fit { padding: calc(var(--nav-h) + 4px) 0 0; }
 }
+.chapter__layer .chapter__flat { position: absolute; inset: 0; padding: calc(var(--nav-h) + 4vh) 8% 6vh; }
+.chero__ghost--img { height: auto; opacity: 0.22; filter: saturate(0.6); mix-blend-mode: screen; }

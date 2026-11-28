@@ -21,6 +21,21 @@ const shapes: Record<SketchKind, JSX.Element> = {
       <path className="g-accent" d="M84 74 L116 74" />
     </>
   ),
+  trousers: (
+    <>
+      <path className="g-body" d="M60 24 L140 24 L146 120 L158 252 L112 252 L100 104 L88 252 L42 252 L54 120 Z" />
+      <path className="g-accent" d="M60 24 L140 24 L141 40 L59 40 Z" />
+      <path className="g-line" d="M80 40 L78 252 M120 40 L122 252 M100 40 L100 96" />
+      <circle className="g-btn" cx="100" cy="32" r="2.4" />
+    </>
+  ),
+  dress: (
+    <>
+      <path className="g-body" d="M76 22 L100 56 L124 22 L142 30 L152 52 L138 58 L134 92 Q130 104 146 120 L54 120 Q70 104 66 92 L62 58 L48 52 L58 30 Z" />
+      <path className="g-body" d="M60 120 L140 120 Q146 186 136 250 L64 250 Q54 186 60 120 Z" />
+      <path className="g-line" d="M100 56 L100 120 M66 92 Q100 100 134 92" />
+    </>
+  ),
   pencil: (
     <>
       <path className="g-body" d="M56 46 Q47 92 50 134 Q53 196 62 250 L138 250 Q147 196 150 134 Q153 92 144 46 Z" />

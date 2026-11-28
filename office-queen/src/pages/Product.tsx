@@ -2,7 +2,7 @@ import { useMemo, useState, type MouseEvent } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Media } from "../components/Media";
 import { Rise } from "../components/Words";
-import { currency, formatPrice, getProduct, pick, products, productUrl, type MediaItem, type Product as P } from "../data/products";
+import { currency, formatPrice, getCategory, getProduct, pick, products, productUrl, type MediaItem, type Product as P } from "../data/products";
 import { useBag } from "../lib/bag";
 import { SITE, usePageMeta } from "../lib/meta";
 import { useScrollProgress } from "../lib/scroll";
@@ -122,7 +122,7 @@ function Panel({ p, colour, setColour }: { p: P; colour: P["colours"][number]; s
   return (
     <aside className="panel">
       <div className="panel__inner">
-        <p className="eyebrow">{p.category === "tops" ? "Top" : "Skirt"} · The Crown Collection</p>
+        <p className="eyebrow">{getCategory(p.category)?.singular} · The Crown Collection</p>
         <h2 className="panel__name">{p.name}</h2>
         <p className="panel__price">{formatPrice(p.price)}</p>
         <p className="panel__desc">{p.description}</p>

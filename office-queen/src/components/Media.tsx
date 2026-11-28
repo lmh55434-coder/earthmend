@@ -40,6 +40,7 @@ export function Media({ item, sketch, tint, sizes = "100vw", className = "", eag
     return () => io.disconnect();
   }, [item.src]);
 
+  if (item.flat) className = `${className} media--flat`;
   const s = { ...style, ...(tint ? { ["--garment" as string]: tint } : {}), objectPosition: item.focus } as CSSProperties;
 
   if (!item.src) return <Placeholder item={item} sketch={sketch} className={className} style={s} />;

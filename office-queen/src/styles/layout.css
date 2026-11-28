@@ -14,7 +14,7 @@
 .nav--solid { background: rgba(245, 239, 230, 0.86); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px); color: var(--ink); height: 64px; box-shadow: 0 1px 0 rgba(184, 146, 90, 0.25); }
 .nav--hidden { transform: translateY(-100%); }
 .nav--menu { background: transparent; box-shadow: none; color: var(--ivory); backdrop-filter: none; }
-.nav__links { display: flex; gap: 38px; }
+.nav__links { display: flex; gap: clamp(18px, 2vw, 34px); }
 .nav__link { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; position: relative; padding: 6px 0; }
 .nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }
 .nav__link:hover::after, .nav__link.active::after { transform: scaleX(1); transform-origin: left; }
