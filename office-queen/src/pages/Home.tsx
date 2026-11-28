@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Emblem } from "../components/Emblem";
 import { Media } from "../components/Media";
 import { Marquee, Reveal, Rise, ScrollLit } from "../components/Words";
-import { categories, formatPrice, getProduct, pick, products, productsIn, productUrl } from "../data/products";
+import { categories, formatPrice, getProduct, pick, pickN, products, productsIn, productUrl, sequence } from "../data/products";
 import { heroFilm, manifesto, workday } from "../data/site";
 import { SITE, usePageMeta } from "../lib/meta";
 import { useScrollProgress } from "../lib/scroll";
@@ -100,11 +100,13 @@ function Collection() {
         <p className="spread__count">{String(products.length).padStart(2, "0")} pieces</p>
       </div>
       <div className="spread__grid">
-        {products.map((p, i) => (
+        {products.map((p, i) => {
+          const [front, swap] = sequence(p, ["mockup", "model"]);
+          return (
           <Link key={p.slug} to={productUrl(p)} className={`spread__card spread__card--${i % 3}`}>
             <div className="spread__media">
-              <Media item={pick(p, "mockup")} sketch={p.sketch} tint={p.colours[0].hex} sizes="(max-width: 900px) 90vw, 33vw" />
-              <Media item={pick(p, "model")} sketch={p.sketch} tint={p.colours[0].hex} className="spread__swap" sizes="(max-width: 900px) 90vw, 33vw" />
+              <Media item={front} sketch={p.sketch} tint={p.colours[0].hex} sizes="(max-width: 900px) 90vw, 33vw" />
+              <Media item={swap} sketch={p.sketch} tint={p.colours[0].hex} className="spread__swap" sizes="(max-width: 900px) 90vw, 33vw" />
             </div>
             <div className="spread__meta">
               <span className="spread__num">{["I", "II", "III", "IV", "V", "VI"][i] ?? i + 1}</span>
@@ -113,7 +115,8 @@ function Collection() {
               <span className="spread__price">{formatPrice(p.price)}</span>
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
@@ -143,7 +146,7 @@ function Workday() {
             return (
               <Link to={productUrl(p)} className="day__panel" key={i}>
                 <div className="day__media">
-                  <Media item={pick(p, w.role)} sketch={p.sketch} tint={p.colours[i % p.colours.length].hex} sizes="(max-width: 900px) 90vw, 40vw" />
+                  <Media item={pickN(p, w.role, w.nth ?? 0)} sketch={p.sketch} tint={p.colours[i % p.colours.length].hex} sizes="(max-width: 900px) 90vw, 40vw" />
                 </div>
                 <p className="day__time">{w.time}</p>
                 <div className="day__copy">
@@ -166,7 +169,8 @@ function Workday() {
 /* 6 — The model, then a circle opens onto the close-up detail. */
 function Loupe() {
   const ref = useScrollProgress<HTMLElement>("pin");
-  const p = products[0];
+  // Feature the first piece that has real detail photography.
+  const p = products.find((x) => x.media.some((m) => m.role === "detail" && m.src)) ?? products[0];
   return (
     <section ref={ref} className="loupe" aria-label="Look closer">
       <div className="loupe__sticky">

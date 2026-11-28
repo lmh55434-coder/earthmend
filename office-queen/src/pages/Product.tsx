@@ -126,6 +126,11 @@ function Panel({ p, colour, setColour }: { p: P; colour: P["colours"][number]; s
         <h2 className="panel__name">{p.name}</h2>
         <p className="panel__price">{formatPrice(p.price)}</p>
         <p className="panel__desc">{p.description}</p>
+        {p.styling && (
+          <p className="panel__styling">
+            <span className="eyebrow">Styling</span> {p.styling}
+          </p>
+        )}
 
         <fieldset className="panel__group">
           <legend>

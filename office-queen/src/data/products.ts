@@ -58,6 +58,8 @@ export interface Product {
   fabric: string;
   fit: string;
   care: string;
+  /** Optional styling suggestion shown on the product page. */
+  styling?: string;
   /** Slugs of pieces that complete the look. */
   pairsWith: string[];
   /** Line-drawing used for placeholders and the design-sketch layer. */
@@ -124,7 +126,7 @@ export const products: Product[] = [
     fabric: "Heavy satin-back crepe. 95% polyester, 5% elastane.",
     fit: "Relaxed through the body, designed to tuck. Model is 175cm and wears a size S.",
     care: "Cool hand wash or delicate cycle. Hang to dry. Cool iron on reverse.",
-    pairsWith: ["the-reign-pencil-skirt"],
+    pairsWith: ["the-draped-pencil-skirt"],
     sketch: "blouse",
     callouts: [
       { x: 50, y: 22, label: "Self-tie bow" },
@@ -165,7 +167,7 @@ export const products: Product[] = [
     fabric: "Double-weave stretch crepe. 68% polyester, 28% viscose, 4% elastane.",
     fit: "Close-fitting. If between sizes, take the larger. Model is 176cm and wears a size S.",
     care: "Dry clean recommended, or cool delicate wash inside out.",
-    pairsWith: ["the-reign-pencil-skirt"],
+    pairsWith: ["the-draped-pencil-skirt"],
     sketch: "shell",
     callouts: [
       { x: 50, y: 20, label: "Square neckline" },
@@ -182,43 +184,56 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "the-reign-pencil-skirt",
+    slug: "the-draped-pencil-skirt",
     category: "skirts",
-    name: "The Reign Pencil Skirt",
-    epithet: "High waist. Higher standards.",
-    price: 179,
+    name: "The Draped Pencil Skirt",
+    epithet: "Elegant. Feminine. Effortlessly professional.",
+    price: 179, // TODO: confirm price
     colours: [
-      { name: "Bordeaux", hex: "#6E1024" },
-      { name: "Noir", hex: "#1B1416" },
+      { name: "Navy Blue", hex: "#1f2747" },
+      { name: "Beige", hex: "#d8c2a2" },
     ],
-    sizes: ["6", "8", "10", "12", "14", "16"],
+    sizes: ["6", "8", "10", "12", "14", "16"], // TODO: confirm size range
     story:
-      "A high-rise pencil skirt that sculpts the waist, follows the hip and opens at the back with a walking split. Made for the walk from the lift to the corner office.",
+      "A high-waisted pencil skirt with gathered diagonal drape across the front and a front slit. Refined and feminine, with a polished professional finish.",
     description:
-      "The Reign sits high, holds firm and moves beautifully. A contoured waistband with gold-tone buttons, back darts for a sculpted line and an 18cm walking split so every stride looks deliberate.",
+      "Timeless elegance for every day. The Draped Pencil Skirt has a flattering high waist, beautifully gathered diagonal detailing across the front and a stylish front slit. Scuba fabric gives it a structured finish and a smooth, elegant line, and the midi length takes it from the office to business meetings and formal occasions.",
     details: [
-      "Contoured high-rise waistband",
-      "Gold-tone signature buttons",
-      "18cm back walking split",
-      "Midi length, falls just below the knee",
+      "Elegant high-waisted design",
+      "Gathered diagonal front detailing",
+      "Flattering pencil skirt silhouette",
+      "Stylish front slit",
+      "Midi length",
+      "Back zip closure",
     ],
-    fabric: "Stretch suiting twill. 72% polyester, 24% viscose, 4% elastane.",
-    fit: "Fitted at waist and hip. Model is 175cm and wears a size 8.",
-    care: "Dry clean recommended.",
+    fabric: "Scuba fabric, for a structured finish and a smooth silhouette.",
+    fit: "Fitted pencil silhouette with a high waist, falling to midi length.",
+    care: "Follow the care label.",
+    styling: "Pair with a fitted blouse, an elegant shirt or a tailored top and heels for a sophisticated office look.",
     pairsWith: ["the-sovereign-blouse", "the-regent-top"],
     sketch: "pencil",
     callouts: [
-      { x: 50, y: 12, label: "Contoured waistband" },
-      { x: 66, y: 12, label: "Signature buttons" },
-      { x: 50, y: 86, label: "Walking split" },
+      { x: 50, y: 7, label: "High waist" },
+      { x: 60, y: 36, label: "Gathered diagonal drape" },
+      { x: 27, y: 88, label: "Front slit" },
     ],
     media: [
-      { kind: "video", role: "film", alt: "Model walking in The Reign Pencil Skirt", caption: "In motion" },
-      { kind: "image", role: "model", alt: "Model in The Reign Pencil Skirt, full length", caption: "On the body" },
-      { kind: "image", role: "design", alt: "Original design drawing of The Reign Pencil Skirt", caption: "The design" },
-      { kind: "image", role: "mockup", alt: "The Reign Pencil Skirt mockup", caption: "The piece" },
-      { kind: "image", role: "detail", alt: "Close-up of the waistband buttons", caption: "The detail" },
-      { kind: "image", role: "model", alt: "Back view showing the walking split", caption: "From behind" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-front.jpg", optimized: true, colour: "Navy Blue", alt: "Model wearing the Draped Pencil Skirt in navy blue, front view", caption: "The silhouette" },
+      { kind: "image", role: "detail", src: "/media/skirts/the-draped-pencil-skirt/navy-detail.jpg", optimized: true, colour: "Navy Blue", alt: "Close-up of the gathered diagonal drape and front slit in navy", caption: "The drape" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-desk.jpg", optimized: true, colour: "Navy Blue", alt: "Navy Draped Pencil Skirt styled with a white shirt at the office", caption: "At the desk" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-seated.jpg", optimized: true, colour: "Navy Blue", alt: "Model seated at her desk in the navy Draped Pencil Skirt", caption: "Seated" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-back.jpg", optimized: true, colour: "Navy Blue", alt: "Back view of the navy Draped Pencil Skirt showing the back zip", caption: "The back zip" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-profile.jpg", optimized: true, colour: "Navy Blue", alt: "Side profile of the navy Draped Pencil Skirt", caption: "Profile" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-leaning.jpg", optimized: true, colour: "Navy Blue", alt: "Model leaning on her desk in the navy Draped Pencil Skirt", caption: "Leaning in" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-back-desk.jpg", optimized: true, colour: "Navy Blue", alt: "Navy Draped Pencil Skirt from behind, by the desk", caption: "Over the shoulder" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-typing.jpg", optimized: true, colour: "Navy Blue", alt: "Model working at her laptop in the navy Draped Pencil Skirt", caption: "At work" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/navy-back-turn.jpg", optimized: true, colour: "Navy Blue", alt: "Model turning, navy Draped Pencil Skirt", caption: "The turn" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-front.jpg", optimized: true, colour: "Beige", alt: "Model wearing the Draped Pencil Skirt in beige, front view", caption: "The silhouette" },
+      { kind: "image", role: "detail", src: "/media/skirts/the-draped-pencil-skirt/beige-detail.jpg", optimized: true, colour: "Beige", alt: "Close-up of the gathered diagonal drape and front slit in beige", caption: "The drape" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-desk.jpg", optimized: true, colour: "Beige", alt: "Beige Draped Pencil Skirt styled with a white shirt at the office", caption: "At the desk" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-leaning.jpg", optimized: true, colour: "Beige", alt: "Model leaning on her desk in the beige Draped Pencil Skirt", caption: "Leaning in" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-back.jpg", optimized: true, colour: "Beige", alt: "Back view of the beige Draped Pencil Skirt showing the back zip", caption: "The back zip" },
+      { kind: "image", role: "model", src: "/media/skirts/the-draped-pencil-skirt/beige-profile.jpg", optimized: true, colour: "Beige", alt: "Side profile of the beige Draped Pencil Skirt", caption: "Profile" },
     ],
   },
 ];
@@ -234,6 +249,32 @@ export function pick(p: Product, role: MediaRole, colour?: string): MediaItem {
   const pool = p.media.filter((m) => !m.colour || !colour || m.colour === colour);
   return pool.find((m) => m.role === role) ?? pool[0] ?? p.media[0];
 }
+/** The nth item for a role, falling back to the first. */
+export function pickN(p: Product, role: MediaRole, n: number): MediaItem {
+  return pickAll(p, role)[n] ?? pick(p, role);
+}
+
+/**
+ * Picks `roles.length` different media items for a story sequence: the item for each
+ * role when the product has one, otherwise the next unused photo, so a product with
+ * only model photography still tells a varied story.
+ */
+export function sequence(p: Product, roles: MediaRole[], colour?: string): MediaItem[] {
+  const pool = p.media.filter((m) => !m.colour || !colour || m.colour === colour);
+  const used = new Set<MediaItem>();
+  const chosen = roles.map((r) => {
+    const m = pool.find((x) => x.role === r && !used.has(x));
+    if (m) used.add(m);
+    return m;
+  });
+  return chosen.map((m) => {
+    if (m) return m;
+    const next = pool.find((x) => !used.has(x) && x.role !== "detail") ?? pool[0];
+    used.add(next);
+    return next;
+  });
+}
+
 export function pickAll(p: Product, role: MediaRole): MediaItem[] {
   return p.media.filter((m) => m.role === role);
 }

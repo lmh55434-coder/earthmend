@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { Media } from "../components/Media";
 import { Sketch } from "../components/Sketch";
 import { Marquee, Rise } from "../components/Words";
-import { categories, formatPrice, getCategory, pick, productsIn, productUrl, type MediaRole, type Product } from "../data/products";
+import { categories, formatPrice, getCategory, productsIn, sequence, productUrl, type MediaRole, type Product } from "../data/products";
 import { usePageMeta } from "../lib/meta";
 import { useScrollProgress } from "../lib/scroll";
 
@@ -73,6 +73,9 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
   const [step, setStep] = useState(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tint = p.colours[0].hex;
+  const media = sequence(p, STEPS.map((s) => s.role));
+  // Use the real photo captions when the product has no drawing or film for a step.
+  const label = (i: number) => (media[i].role === STEPS[i].role ? STEPS[i].label : media[i].caption ?? STEPS[i].label);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -90,14 +93,14 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
       <div className="chapter__stage">
         {STEPS.map((s, i) => (
           <div key={s.role} className={`chapter__layer ${i <= step ? "is-on" : ""} ${i === step ? "is-top" : ""}`}>
-            <Media item={pick(p, s.role)} sketch={p.sketch} tint={tint} sizes="(max-width: 900px) 100vw, 58vw" />
+            <Media item={media[i]} sketch={p.sketch} tint={tint} sizes="(max-width: 900px) 100vw, 58vw" />
           </div>
         ))}
         <span className="chapter__roman" aria-hidden="true">{ROMAN[index]}</span>
         <ol className="chapter__dots" aria-hidden="true">
           {STEPS.map((s, i) => (
             <li key={s.role} className={i === step ? "is-on" : ""}>
-              {s.label}
+              {label(i)}
             </li>
           ))}
         </ol>
@@ -105,16 +108,16 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
 
       <div className="chapter__story">
         <div className="chapter__step" data-step={0} ref={(el) => (stepRefs.current[0] = el)}>
-          <p className="eyebrow">Look {ROMAN[index]} · {STEPS[0].label}</p>
+          <p className="eyebrow">Look {ROMAN[index]} · {label(0)}</p>
           <Rise text={p.name} className="chapter__name" />
           <p className="chapter__epithet">{p.epithet}</p>
         </div>
         <div className="chapter__step" data-step={1} ref={(el) => (stepRefs.current[1] = el)}>
-          <p className="eyebrow">{STEPS[1].label}</p>
+          <p className="eyebrow">{label(1)}</p>
           <p className="chapter__text">{p.story}</p>
         </div>
         <div className="chapter__step" data-step={2} ref={(el) => (stepRefs.current[2] = el)}>
-          <p className="eyebrow">{STEPS[2].label}</p>
+          <p className="eyebrow">{label(2)}</p>
           <ul className="chapter__details">
             {p.details.map((d) => (
               <li key={d}>{d}</li>
@@ -122,7 +125,7 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
           </ul>
         </div>
         <div className="chapter__step" data-step={3} ref={(el) => (stepRefs.current[3] = el)}>
-          <p className="eyebrow">{STEPS[3].label}</p>
+          <p className="eyebrow">{label(3)}</p>
           <p className="chapter__price">{formatPrice(p.price)}</p>
           <div className="swatches swatches--static" aria-label="Colours">
             {p.colours.map((c) => (

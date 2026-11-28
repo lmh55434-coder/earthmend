@@ -76,3 +76,7 @@
 .more__media { grid-column: 1 / -1; aspect-ratio: 3 / 4; overflow: hidden; }
 .more__media .media { transition: transform 1.4s var(--ease); }
 .more__item:hover .media { transform: scale(1.05); }
+.panel__styling { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.4; display: grid; gap: 6px; }
+.panel__styling .eyebrow { font-style: normal; }
+/* Product hero: keep the garment, not the ceiling, in frame. */
+.phero__film img.media { object-position: 50% 30%; }
