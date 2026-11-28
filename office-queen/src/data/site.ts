@@ -1,0 +1,24 @@
+import type { MediaItem } from "./products";
+
+/**
+ * Brand-level media and copy used on the home page.
+ * Drop the campaign film at /public/media/brand/ and set `src` (and `poster`).
+ */
+export const heroFilm: MediaItem = {
+  kind: "video",
+  role: "film",
+  alt: "Office Queen campaign film",
+  // src: "/media/brand/campaign.mp4",
+  // webm: "/media/brand/campaign.webm",
+  // poster: "/media/brand/campaign.jpg",
+};
+
+export const manifesto =
+  "We never believed a woman had to choose between being taken seriously and being noticed. Office Queen is tailoring for the woman who wants both, and gets both. Feminine. Precise. Unapologetic. Walk in like the meeting was waiting for you.";
+
+export const workday = [
+  { time: "08:47", title: "The Entrance", line: "The lift doors open. The conversation pauses, just for a beat.", slug: "the-sovereign-blouse", role: "model" as const },
+  { time: "11:00", title: "The Boardroom", line: "Your numbers. Your pitch. Your floor.", slug: "the-reign-pencil-skirt", role: "model" as const },
+  { time: "13:30", title: "The Long Lunch", line: "Where the real decisions are made, between courses.", slug: "the-regent-top", role: "model" as const },
+  { time: "18:15", title: "After Hours", line: "Loosen the bow. Keep the crown.", slug: "the-reign-pencil-skirt", role: "film" as const },
+];

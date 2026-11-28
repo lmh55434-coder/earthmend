@@ -1,0 +1,26 @@
+:root {
+  /* Palette — drawn from the logo, extended into a full wardrobe of tones. */
+  --ivory: #f5efe6;
+  --paper: #faf6f0;
+  --bone: #ebe1d2;
+  --blush: #e9d3c8;
+  --gold: #b8925a;
+  --gold-lt: #dcc08e;
+  --gold-dk: #8c6a37;
+  --burgundy: #7b1228;
+  --wine: #55091b;
+  --noir: #1f070c;
+  --ink: #1c1214;
+  --mute: #6f5e5c;
+
+  --serif: "Cormorant Garamond", "Didot", "Bodoni 72", Georgia, serif;
+  --mark: "Cinzel", "Trajan Pro", var(--serif);
+  --sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+
+  --gutter: clamp(16px, 4vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --nav-h: 76px;
+
+  --garment: var(--burgundy);
+}
