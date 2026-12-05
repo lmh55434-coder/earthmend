@@ -81,16 +81,79 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
   // Use the real photo captions when the product has no drawing or film for a step.
   const label = (i: number) => (media[i].role === STEPS[i].role ? STEPS[i].label : media[i].caption ?? STEPS[i].label);
 
+  // The active step is the last one whose top has passed 62% of the screen height.
+  // Computed from scroll position on every frame (not a thin observer band), so the
+  // image always matches the text, even after a fast flick or a jump back up.
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.step));
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    stepRefs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.62;
+      let next = 0;
+      stepRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top < line) next = i;
+      });
+      setStep((cur) => (cur === next ? cur : next));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
+
+  const body = (i: number) => {
+    switch (i) {
+      case 0:
+        return (
+          <>
+            <p className="eyebrow">Look {ROMAN[index]} · {label(0)}</p>
+            <Rise text={p.name} className="chapter__name" />
+            <p className="chapter__epithet">{p.epithet}</p>
+          </>
+        );
+      case 1:
+        return (
+          <>
+            <p className="eyebrow">{label(1)}</p>
+            <p className="chapter__text">{p.story}</p>
+          </>
+        );
+      case 2:
+        return (
+          <>
+            <p className="eyebrow">{label(2)}</p>
+            <ul className="chapter__details">
+              {p.details.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </>
+        );
+      default:
+        return (
+          <>
+            <p className="eyebrow">{label(3)}</p>
+            <p className="chapter__price">{formatPrice(p.price)}</p>
+            <div className="swatches swatches--static" aria-label="Colours">
+              {p.colours.map((c) => (
+                <span key={c.name} style={{ background: c.hex }} title={c.name} />
+              ))}
+            </div>
+            <p className="chapter__sizes">Sizes {p.sizes.join(" · ")}</p>
+            <Link to={productUrl(p)} className="btn btn--gold">
+              Discover the piece
+            </Link>
+          </>
+        );
+    }
+  };
 
   return (
     <section id={p.slug} className={`chapter ${index % 2 ? "chapter--flip" : ""}`} aria-label={p.name}>
@@ -118,39 +181,22 @@ function Chapter({ product: p, index }: { product: Product; index: number }) {
             </li>
           ))}
         </ol>
+        {/* Phones: one caption panel under the photo, switching with it. */}
+        <div className="chapter__caption">
+          {STEPS.map((st, i) => (
+            <div key={st.role} className={`chapter__cap ${i === step ? "is-on" : ""}`}>
+              {body(i)}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="chapter__story">
-        <div className="chapter__step" data-step={0} ref={(el) => (stepRefs.current[0] = el)}>
-          <p className="eyebrow">Look {ROMAN[index]} · {label(0)}</p>
-          <Rise text={p.name} className="chapter__name" />
-          <p className="chapter__epithet">{p.epithet}</p>
-        </div>
-        <div className="chapter__step" data-step={1} ref={(el) => (stepRefs.current[1] = el)}>
-          <p className="eyebrow">{label(1)}</p>
-          <p className="chapter__text">{p.story}</p>
-        </div>
-        <div className="chapter__step" data-step={2} ref={(el) => (stepRefs.current[2] = el)}>
-          <p className="eyebrow">{label(2)}</p>
-          <ul className="chapter__details">
-            {p.details.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="chapter__step" data-step={3} ref={(el) => (stepRefs.current[3] = el)}>
-          <p className="eyebrow">{label(3)}</p>
-          <p className="chapter__price">{formatPrice(p.price)}</p>
-          <div className="swatches swatches--static" aria-label="Colours">
-            {p.colours.map((c) => (
-              <span key={c.name} style={{ background: c.hex }} title={c.name} />
-            ))}
+        {STEPS.map((st, i) => (
+          <div key={st.role} className="chapter__step" data-step={i} ref={(el) => (stepRefs.current[i] = el)}>
+            {body(i)}
           </div>
-          <p className="chapter__sizes">Sizes {p.sizes.join(" · ")}</p>
-          <Link to={productUrl(p)} className="btn btn--gold">
-            Discover the piece
-          </Link>
-        </div>
+        ))}
       </div>
     </section>
   );
