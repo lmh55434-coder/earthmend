@@ -173,7 +173,7 @@ fieldset { border: 0; min-width: 0; }
 .ph--design .g-btn { fill: var(--burgundy); }
 
 .emblem { height: auto; }
-.crown path, .crown circle { fill: var(--gold-lt); }
+.crown path, .crown circle { fill: url(#oq-foil); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -186,3 +186,36 @@ fieldset { border: 0; min-width: 0; }
   background: radial-gradient(70% 60% at 50% 45%, #fbf8f3 0%, #ece3d6 100%);
   padding: 6%;
 }
+
+/* ---------- Gold foil, as in the logo ---------- */
+.foil,
+.nav__mark span,
+.hero__l2,
+.display--light em,
+.footer__title em,
+.chero__headline,
+.phero__name em,
+.nextcat__title em,
+.pair__total strong,
+.menu__num {
+  background: var(--foil);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+/* A slow light-catch across the gold type in the hero. */
+.hero__l2 { animation: foilShine 7s ease-in-out infinite; }
+@keyframes foilShine { 50% { background-position: 100% 50%; } }
+/* Once the bar turns ivory, the wordmark's "Queen" takes the darker end of the foil. */
+.nav--solid .nav__mark span { background: none; -webkit-text-fill-color: var(--burgundy); color: var(--burgundy); }
+
+/* Logo-style signature: tagline between two gold rules. */
+.signature { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 11px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--burgundy); }
+.signature span { width: clamp(40px, 8vw, 110px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-lt) 70%, transparent); }
+
+/* Gold edge on the main button, like the logo's gilt rings. */
+.btn--gold { box-shadow: inset 0 0 0 1px rgba(217, 178, 127, 0.55); }
+.btn--gold:hover { color: var(--gold-hi); }

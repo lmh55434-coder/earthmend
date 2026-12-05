@@ -143,3 +143,9 @@
   .footer__cols { grid-template-columns: 1fr 1fr; }
   .footer__base { flex-direction: column; gap: 6px; align-items: center; }
 }
+/* Gold hairlines: the solid nav, the footer's giant wordmark and its dividers. */
+.nav--solid { box-shadow: 0 1px 0 rgba(176, 135, 79, 0.45); }
+.footer__giant { -webkit-text-stroke: 1px rgba(207, 168, 126, 0.55); }
+.footer__cols { border-top-color: rgba(176, 135, 79, 0.4); }
+.footer__form { border-bottom-color: rgba(217, 178, 127, 0.6); }
+.footer__form button { color: var(--gold-hi); }

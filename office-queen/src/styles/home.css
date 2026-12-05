@@ -157,3 +157,7 @@ html:not(.intro-lock) .hero__l3 { animation-delay: 0.4s !important; }
 .closing__emblem { width: 110px; }
 .closing blockquote { font-family: var(--serif); font-weight: 300; font-size: clamp(36px, 5.2vw, 84px); line-height: 1.05; color: var(--ink); }
 .closing blockquote em { color: var(--burgundy); }
+.closing .signature { margin-top: 6px; }
+.day__time { -webkit-text-stroke-color: var(--gold-lt); }
+.day__sun { background: radial-gradient(circle, var(--gold-hi), var(--gold)); box-shadow: 0 0 18px 4px rgba(245, 213, 173, 0.55); }
+.spread__num { color: var(--gold); }

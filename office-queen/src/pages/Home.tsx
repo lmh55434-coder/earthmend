@@ -238,6 +238,9 @@ function Closing() {
           <br />
           <em>She enters it.</em>
         </blockquote>
+        <p className="signature">
+          <span />Lead like a queen<span />
+        </p>
       </Reveal>
     </section>
   );

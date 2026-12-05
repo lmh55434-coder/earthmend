@@ -88,3 +88,7 @@
 .gitem .media--flat { padding: 10%; }
 .phero__film .media--flat { background: radial-gradient(48% 62% at 50% 46%, #f7f1e8 0%, #e9dfd1 46%, #6a3540 82%, #23070e 100%); }
 .phero__detail .media--flat { background: radial-gradient(60% 60% at 50% 50%, #f7f1e8 0%, #e3d6c5 100%); }
+.panel__price { color: var(--burgundy); }
+.panel__inner { border-top: 1px solid rgba(176, 135, 79, 0.5); padding-top: 24px; }
+.acc__item > button span { color: var(--gold); }
+.phero__name, .phero__epithet { filter: drop-shadow(0 2px 14px rgba(20, 4, 9, 0.55)); }

@@ -4,9 +4,14 @@
   --paper: #faf6f0;
   --bone: #ebe1d2;
   --blush: #e9d3c8;
-  --gold: #b8925a;
-  --gold-lt: #dcc08e;
-  --gold-dk: #8c6a37;
+  /* Gold sampled from the logo's crown and rings. */
+  --gold: #b0874f;
+  --gold-lt: #d9b27f;
+  --gold-dk: #8a6230;
+  --gold-hi: #f5d5ad;
+  --gold-deep: #6e480e;
+  /* The logo's metallic foil, for gold type and fine accents on dark grounds. */
+  --foil: linear-gradient(100deg, #8a6230 0%, #cfa87e 20%, #f5d5ad 36%, #b0874f 54%, #e8c899 74%, #8a6230 100%);
   --burgundy: #7b1228;
   --wine: #55091b;
   --noir: #1f070c;
