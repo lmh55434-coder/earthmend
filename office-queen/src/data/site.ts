@@ -20,6 +20,6 @@ export const manifesto =
 export const workday: { time: string; title: string; line: string; slug: string; role: "model" | "film"; nth?: number }[] = [
   { time: "08:47", title: "The Entrance", line: "The lift doors open. The conversation pauses, just for a beat.", slug: "the-peplum-blazer-top", role: "model" as const },
   { time: "11:00", title: "The Boardroom", line: "Your numbers. Your pitch. Your floor.", slug: "the-draped-pencil-skirt", role: "model" as const, nth: 1 },
-  { time: "13:30", title: "The Long Lunch", line: "Where the real decisions are made, between courses.", slug: "the-tailored-peplum-top", role: "model" as const, nth: 1 },
+  { time: "13:30", title: "The Long Lunch", line: "Where the real decisions are made, between courses.", slug: "the-tailored-linen-peplum-top", role: "model" as const, nth: 1 },
   { time: "18:15", title: "After Hours", line: "Kick off the meeting face. Keep the crown.", slug: "the-draped-pencil-skirt", role: "model" as const, nth: 10 },
 ];

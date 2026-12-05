@@ -22,7 +22,7 @@ for await (const file of walk(dir)) {
   const ext = extname(file).toLowerCase();
   const stem = file.slice(0, -ext.length);
   if (/-(640|1080|1600)$/.test(stem) || basename(file).startsWith(".")) continue;
-  if ([".jpg", ".jpeg", ".png", ".webp"].includes(ext)) {
+  if ([".jpg", ".jpeg", ".png"].includes(ext)) {
     for (const w of WIDTHS) {
       if (existsSync(`${stem}-${w}.webp`)) continue;
       const img = sharp(file).resize({ width: w, withoutEnlargement: true });
