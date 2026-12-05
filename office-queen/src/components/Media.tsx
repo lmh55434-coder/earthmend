@@ -68,7 +68,8 @@ export function Media({ item, sketch, tint, sizes = "100vw", className = "", eag
     const set = (ext: string) => WIDTHS.map((w) => `${stem(item.src!)}-${w}.${ext} ${w}w`).join(", ");
     return (
       <picture>
-        <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+        {/* VITE_NO_AVIF=1 builds without AVIF, for hosts that only accept JPEG/PNG/WebP. */}
+        {!import.meta.env.VITE_NO_AVIF && <source type="image/avif" srcSet={set("avif")} sizes={sizes} />}
         <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
         <img className={`media ${className}`} style={s} src={url(item.src)} alt={item.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
       </picture>
