@@ -431,11 +431,24 @@ function SeedMultiSelect({ selected, onToggle }: SeedMultiSelectProps) {
   );
 }
 
-function SubsectionHeading({ title, supporting }: { title: string; supporting?: string }) {
+function SubsectionHeading({
+  number,
+  title,
+  supporting,
+}: {
+  number: string;
+  title: string;
+  supporting?: string;
+}) {
   return (
-    <div className="border-t border-line-inverted pt-8">
-      <p className="text-h3 !text-kraft tracking-normal">{title}</p>
-      {supporting && <p className={`text-body ${SOFT_GREY_CLASS} mt-2`}>{supporting}</p>}
+    <div className="flex items-baseline gap-5">
+      <span className="text-h2 !text-kraft" aria-hidden="true">
+        {number}
+      </span>
+      <div>
+        <p className="text-h3 !text-kraft tracking-normal">{title}</p>
+        {supporting && <p className={`text-body ${SOFT_GREY_CLASS} mt-2`}>{supporting}</p>}
+      </div>
     </div>
   );
 }
@@ -547,240 +560,268 @@ export default function OccasionsEnquiry() {
                   </label>
                 </p>
 
-                {/* 1. Customer Details */}
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-                  <TextField
-                    id="name"
-                    label="Full Name"
-                    value={form.name}
-                    onChange={(v) => updateField("name", v)}
-                    error={errors.name}
-                    autoComplete="name"
-                    required
-                  />
-                  <TextField
-                    id="email"
-                    label="Email Address"
-                    type="email"
-                    value={form.email}
-                    onChange={(v) => updateField("email", v)}
-                    error={errors.email}
-                    autoComplete="email"
-                    required
-                  />
+                {/* 01 — Your Details */}
+                <div>
+                  <SubsectionHeading number="01" title="Your Details" />
+                  <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
+                    <TextField
+                      id="name"
+                      label="Full Name"
+                      value={form.name}
+                      onChange={(v) => updateField("name", v)}
+                      error={errors.name}
+                      autoComplete="name"
+                      required
+                    />
+                    <TextField
+                      id="email"
+                      label="Email Address"
+                      type="email"
+                      value={form.email}
+                      onChange={(v) => updateField("email", v)}
+                      error={errors.email}
+                      autoComplete="email"
+                      required
+                    />
+                  </div>
                 </div>
 
-                {/* 2. Occasion Details */}
-                <SelectField
-                  id="occasionType"
-                  label="Occasion Type"
-                  value={form.occasionType}
-                  options={OCCASION_TYPES}
-                  onChange={(v) => updateField("occasionType", v as FormState["occasionType"])}
-                  required
-                />
+                {/* 02 — Occasion Details */}
+                <div className="border-t border-line-inverted pt-8">
+                  <SubsectionHeading number="02" title="Occasion Details" />
+                  <div className="mt-6 space-y-6">
+                    <SelectField
+                      id="occasionType"
+                      label="Occasion Type"
+                      value={form.occasionType}
+                      options={OCCASION_TYPES}
+                      onChange={(v) => updateField("occasionType", v as FormState["occasionType"])}
+                      required
+                    />
 
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-                  <TextField
-                    id="eventDate"
-                    label="Event Date"
-                    value={form.eventDate}
-                    onChange={(v) => updateField("eventDate", v)}
-                    optional
-                  />
-                  <TextField
-                    id="quantity"
-                    label="Estimated Quantity"
-                    value={form.quantity}
-                    onChange={(v) => updateField("quantity", v)}
-                    optional
-                  />
-                </div>
-                <p className={noteClasses}>
-                  Minimum order quantity is 20 units — bulk orders available up to 5,000+ pcs.
-                </p>
-
-                {/* 3. Personalisation Details */}
-                <SubsectionHeading
-                  title="Let's Personalise Your Favours"
-                  supporting="All optional — share as much or as little as you'd like at this stage."
-                />
-
-                {isWedding ? (
-                  <>
                     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                       <TextField
-                        id="brideName"
-                        label="Bride's Name"
-                        value={form.brideName}
-                        onChange={(v) => updateField("brideName", v)}
+                        id="eventDate"
+                        label="Event Date"
+                        value={form.eventDate}
+                        onChange={(v) => updateField("eventDate", v)}
                         optional
                       />
                       <TextField
-                        id="groomName"
-                        label="Groom's Name"
-                        value={form.groomName}
-                        onChange={(v) => updateField("groomName", v)}
+                        id="quantity"
+                        label="Estimated Quantity"
+                        value={form.quantity}
+                        onChange={(v) => updateField("quantity", v)}
                         optional
                       />
                     </div>
+                    <p className={noteClasses}>
+                      Minimum order quantity is 20 units — bulk orders available up to 5,000+ pcs.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 03 — Personalisation Details */}
+                <div className="border-t border-line-inverted pt-8">
+                  <SubsectionHeading
+                    number="03"
+                    title="Let's Personalise Your Favours"
+                    supporting="All optional — share as much or as little as you'd like at this stage."
+                  />
+                  <div className="mt-6 space-y-6">
+                    {isWedding ? (
+                      <>
+                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                          <TextField
+                            id="brideName"
+                            label="Bride's Name"
+                            value={form.brideName}
+                            onChange={(v) => updateField("brideName", v)}
+                            optional
+                          />
+                          <TextField
+                            id="groomName"
+                            label="Groom's Name"
+                            value={form.groomName}
+                            onChange={(v) => updateField("groomName", v)}
+                            optional
+                          />
+                        </div>
+                        <TextField
+                          id="weddingDateConfirm"
+                          label="Wedding Date Confirmation"
+                          value={form.weddingDateConfirm}
+                          onChange={(v) => updateField("weddingDateConfirm", v)}
+                          optional
+                        />
+                      </>
+                    ) : (
+                      <TextField
+                        id="namesToPrint"
+                        label="Name(s) to Be Printed"
+                        value={form.namesToPrint}
+                        onChange={(v) => updateField("namesToPrint", v)}
+                        optional
+                        placeholder="e.g. Sarah, or Sarah & Family"
+                      />
+                    )}
+
+                    <TextAreaField
+                      id="penBarrelMessage"
+                      label="Preferred Message for the Pen Barrel"
+                      value={form.penBarrelMessage}
+                      onChange={(v) => updateField("penBarrelMessage", v)}
+                      rows={2}
+                      optional
+                      placeholder="e.g. Thank you for celebrating with us."
+                    />
+
+                    <TextAreaField
+                      id="cardMessage"
+                      label="Preferred Message for the Favour Card"
+                      value={form.cardMessage}
+                      onChange={(v) => updateField("cardMessage", v)}
+                      rows={3}
+                      optional
+                      placeholder="e.g. Thank you for sharing in our special day."
+                    />
+                  </div>
+                </div>
+
+                {/* 04 — Seed Preferences */}
+                <div className="border-t border-line-inverted pt-8">
+                  <SubsectionHeading
+                    number="04"
+                    title="Your Seed Preferences"
+                    supporting="Optional — choose as many as you like."
+                  />
+                  <div className="mt-6 space-y-6">
+                    <SeedMultiSelect selected={form.seedPreferences} onToggle={toggleSeedPreference} />
+
+                    {form.seedPreferences.includes("Specific Seed Variety") && (
+                      <TextField
+                        id="specificSeedVariety"
+                        label="Which flower, herb or vegetable would you prefer?"
+                        value={form.specificSeedVariety}
+                        onChange={(v) => updateField("specificSeedVariety", v)}
+                        optional
+                        placeholder="e.g. Basil, Sunflower, Cherry Tomato"
+                      />
+                    )}
+
+                    <p className={noteClasses}>
+                      Have a particular seed variety in mind? Let us know. We'll confirm availability
+                      and suitability for our plantable pens.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 05 — Design Preferences */}
+                <div className="border-t border-line-inverted pt-8">
+                  <SubsectionHeading number="05" title="Design Preferences" />
+                  <div className="mt-6">
+                    <TextAreaField
+                      id="designPreferences"
+                      label="Do you have a preferred colour scheme or event theme?"
+                      value={form.designPreferences}
+                      onChange={(v) => updateField("designPreferences", v)}
+                      rows={3}
+                      optional
+                      placeholder="e.g. Sage green and ivory, rustic, botanical, minimalist, or share any design inspiration."
+                    />
+                    <p className={`${noteClasses} mt-2`}>
+                      Feel free to include a link to a Pinterest board or other inspiration.
+                    </p>
+                  </div>
+                </div>
+
+                {/* 06 — Delivery Details */}
+                <div className="border-t border-line-inverted pt-8">
+                  <SubsectionHeading
+                    number="06"
+                    title="Delivery Information"
+                    supporting="Optional — share these details and we'll include delivery in your quotation."
+                  />
+                  <div className="mt-6 space-y-6">
                     <TextField
-                      id="weddingDateConfirm"
-                      label="Wedding Date Confirmation"
-                      value={form.weddingDateConfirm}
-                      onChange={(v) => updateField("weddingDateConfirm", v)}
+                      id="recipientName"
+                      label="Recipient's Full Name"
+                      value={form.recipientName}
+                      onChange={(v) => updateField("recipientName", v)}
+                      optional
+                      autoComplete="name"
+                    />
+                    <TextField
+                      id="streetAddress"
+                      label="Street Address"
+                      value={form.streetAddress}
+                      onChange={(v) => updateField("streetAddress", v)}
+                      optional
+                      autoComplete="address-line1"
+                    />
+                    <TextField
+                      id="aptUnit"
+                      label="Apartment / Unit"
+                      value={form.aptUnit}
+                      onChange={(v) => updateField("aptUnit", v)}
+                      optional
+                      autoComplete="address-line2"
+                    />
+
+                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+                      <TextField
+                        id="suburb"
+                        label="Suburb"
+                        value={form.suburb}
+                        onChange={(v) => updateField("suburb", v)}
+                        optional
+                        autoComplete="address-level2"
+                      />
+                      <SelectField
+                        id="state"
+                        label="State"
+                        value={form.state}
+                        options={AU_STATES}
+                        onChange={(v) => updateField("state", v)}
+                        optional
+                        placeholderOption="Select State"
+                      />
+                      <TextField
+                        id="postcode"
+                        label="Postcode"
+                        value={form.postcode}
+                        onChange={(v) => updateField("postcode", v)}
+                        error={errors.postcode}
+                        optional
+                        autoComplete="postal-code"
+                      />
+                    </div>
+
+                    <TextField
+                      id="country"
+                      label="Country"
+                      value={form.country}
+                      onChange={(v) => updateField("country", v)}
+                      readOnly
+                    />
+                    <p className={noteClasses}>We currently deliver within Australia.</p>
+                  </div>
+                </div>
+
+                {/* 07 — Additional Message */}
+                <div className="border-t border-line-inverted pt-8">
+                  <SubsectionHeading number="07" title="Additional Message" />
+                  <div className="mt-6">
+                    <TextAreaField
+                      id="message"
+                      label="Additional Message"
+                      value={form.message}
+                      onChange={(v) => updateField("message", v)}
+                      rows={4}
                       optional
                     />
-                  </>
-                ) : (
-                  <TextField
-                    id="namesToPrint"
-                    label="Name(s) to Be Printed"
-                    value={form.namesToPrint}
-                    onChange={(v) => updateField("namesToPrint", v)}
-                    optional
-                    placeholder="e.g. Sarah, or Sarah & Family"
-                  />
-                )}
-
-                <TextAreaField
-                  id="penBarrelMessage"
-                  label="Preferred Message for the Pen Barrel"
-                  value={form.penBarrelMessage}
-                  onChange={(v) => updateField("penBarrelMessage", v)}
-                  rows={2}
-                  optional
-                  placeholder="e.g. Thank you for celebrating with us."
-                />
-
-                <TextAreaField
-                  id="cardMessage"
-                  label="Preferred Message for the Favour Card"
-                  value={form.cardMessage}
-                  onChange={(v) => updateField("cardMessage", v)}
-                  rows={3}
-                  optional
-                  placeholder="e.g. Thank you for sharing in our special day."
-                />
-
-                {/* 4. Seed Preferences */}
-                <SubsectionHeading
-                  title="Your Seed Preferences"
-                  supporting="Optional — choose as many as you like."
-                />
-
-                <SeedMultiSelect selected={form.seedPreferences} onToggle={toggleSeedPreference} />
-
-                {form.seedPreferences.includes("Specific Seed Variety") && (
-                  <TextField
-                    id="specificSeedVariety"
-                    label="Which flower, herb or vegetable would you prefer?"
-                    value={form.specificSeedVariety}
-                    onChange={(v) => updateField("specificSeedVariety", v)}
-                    optional
-                    placeholder="e.g. Basil, Sunflower, Cherry Tomato"
-                  />
-                )}
-
-                <p className={noteClasses}>
-                  Have a particular seed variety in mind? Let us know. We'll confirm availability
-                  and suitability for our plantable pens.
-                </p>
-
-                {/* 5. Design Preferences */}
-                <div>
-                  <TextAreaField
-                    id="designPreferences"
-                    label="Do you have a preferred colour scheme or event theme?"
-                    value={form.designPreferences}
-                    onChange={(v) => updateField("designPreferences", v)}
-                    rows={3}
-                    optional
-                    placeholder="e.g. Sage green and ivory, rustic, botanical, minimalist, or share any design inspiration."
-                  />
-                  <p className={`${noteClasses} mt-2`}>
-                    Feel free to include a link to a Pinterest board or other inspiration.
-                  </p>
+                  </div>
                 </div>
-
-                {/* 6. Delivery Details */}
-                <SubsectionHeading
-                  title="Delivery Information"
-                  supporting="Optional — share these details and we'll include delivery in your quotation."
-                />
-
-                <TextField
-                  id="recipientName"
-                  label="Recipient's Full Name"
-                  value={form.recipientName}
-                  onChange={(v) => updateField("recipientName", v)}
-                  optional
-                  autoComplete="name"
-                />
-                <TextField
-                  id="streetAddress"
-                  label="Street Address"
-                  value={form.streetAddress}
-                  onChange={(v) => updateField("streetAddress", v)}
-                  optional
-                  autoComplete="address-line1"
-                />
-                <TextField
-                  id="aptUnit"
-                  label="Apartment / Unit"
-                  value={form.aptUnit}
-                  onChange={(v) => updateField("aptUnit", v)}
-                  optional
-                  autoComplete="address-line2"
-                />
-
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-                  <TextField
-                    id="suburb"
-                    label="Suburb"
-                    value={form.suburb}
-                    onChange={(v) => updateField("suburb", v)}
-                    optional
-                    autoComplete="address-level2"
-                  />
-                  <SelectField
-                    id="state"
-                    label="State"
-                    value={form.state}
-                    options={AU_STATES}
-                    onChange={(v) => updateField("state", v)}
-                    optional
-                    placeholderOption="Select State"
-                  />
-                  <TextField
-                    id="postcode"
-                    label="Postcode"
-                    value={form.postcode}
-                    onChange={(v) => updateField("postcode", v)}
-                    error={errors.postcode}
-                    optional
-                    autoComplete="postal-code"
-                  />
-                </div>
-
-                <TextField
-                  id="country"
-                  label="Country"
-                  value={form.country}
-                  onChange={(v) => updateField("country", v)}
-                  readOnly
-                />
-                <p className={noteClasses}>We currently deliver within Australia.</p>
-
-                {/* 7. Additional Message */}
-                <TextAreaField
-                  id="message"
-                  label="Additional Message"
-                  value={form.message}
-                  onChange={(v) => updateField("message", v)}
-                  rows={4}
-                  optional
-                />
 
                 {submitError && (
                   <p className="text-body text-[#E8A0A0]">
