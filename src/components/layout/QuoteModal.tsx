@@ -21,14 +21,14 @@ const OPTIONS: OptionCard[] = [
     label: "For Business",
     description: "Corporate gifting, branded plantable pens and sustainable promotional products.",
     cta: "Get a Business Quote",
-    href: "/for-business",
+    href: "/for-business#build-your-order",
   },
   {
     id: "occasions",
     label: "Special Occasions",
     description: "Personalised plantable pen favours for weddings, birthdays, baby showers and other celebrations.",
     cta: "Explore Special Occasions",
-    href: "/special-occasions",
+    href: "/special-occasions#enquiry",
   },
 ];
 
