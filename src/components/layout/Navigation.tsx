@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import Container from "./Container";
 import Button from "../ui/Button";
+import QuoteModal from "./QuoteModal";
 import logoMark from "../../assets/brand/logo-mark.png";
 
 const NAV_LINKS = [
@@ -25,6 +26,7 @@ function isRoute(href: string) {
 export default function Navigation() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const menuId = useId();
 
   // Close the mobile panel on Escape and on viewport resize past the mobile breakpoint.
@@ -80,7 +82,7 @@ export default function Navigation() {
               as the viewport narrows. */}
           <div className="hidden w-full items-center gap-4 xl:flex">
             <div aria-hidden="true" className="invisible shrink-0 px-5 py-2.5 text-xs font-medium">
-              Request a Free Sample
+              Get a Quote
             </div>
 
             <nav aria-label="Primary" className="flex flex-1 justify-center">
@@ -106,11 +108,12 @@ export default function Navigation() {
             </nav>
 
             <Button
-              href="/for-business#build-your-order"
+              type="button"
+              onClick={() => setQuoteOpen(true)}
               variant="primary"
               className="shrink-0 px-5 py-2.5 text-xs"
             >
-              Request a Free Sample
+              Get a Quote
             </Button>
           </div>
 
@@ -162,15 +165,20 @@ export default function Navigation() {
           })}
           <div className="mt-4">
             <Button
-              href="/for-business#build-your-order"
+              type="button"
               variant="primary"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                setQuoteOpen(true);
+              }}
             >
-              Request a Free Sample
+              Get a Quote
             </Button>
           </div>
         </Container>
       </div>
+
+      <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </header>
   );
 }
